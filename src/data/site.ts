@@ -78,7 +78,8 @@ export const about = [
   'I started as a pizza delivery driver in 2017. Today I own and run the restaurant, and I build the systems that sell to restaurants like it.',
   'Eight years on the floor taught me how operators actually decide: on instinct, under time pressure, with the books done after close. ' +
     'I learned it by doing the books, running the marketing from mail-outs to Google Ads, and building the Excel food-cost tools ' +
-    'that protected our margin through two years of fast inflation.',
+    'that protected our margin through two years of fast inflation. Those spreadsheets became Cogsr, ' +
+    'the food-cost software I founded and run in my own kitchen.',
   'These projects come at the same question from the other side: how does a company that sells to restaurants find the right ones, ' +
     'understand them, and reach them with something true? Answering it meant building the whole system, from public data to scored, ' +
     'cited accounts routed in the CRM, and then measuring whether any of it worked.',
