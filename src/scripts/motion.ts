@@ -99,14 +99,17 @@ function setupFilter(): void {
 
   const apply = () => {
     const shown = new Set<string>();             // a flagship appears twice (work + index); count it once
+    const parts = new Set<string>();
     items.forEach((el) => {
       const on = !active || (el.dataset.pillars ?? '').split(' ').includes(active);
       el.classList.toggle('dim', !on);
-      if (on) shown.add(el.dataset.slug ?? '');
+      if (on) (el.dataset.part !== undefined ? parts : shown).add(el.dataset.slug ?? '');
     });
     buttons.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.filter === active)));
     document.documentElement.dataset.filter = active;
-    if (status) status.textContent = active ? `${shown.size} projects tagged ${active}` : '';
+    if (status) status.textContent = active
+      ? `${shown.size} project${shown.size === 1 ? '' : 's'}${parts.size ? ` + ${parts.size} part${parts.size === 1 ? '' : 's'}` : ''} tagged ${active}`
+      : '';
   };
 
   buttons.forEach((b) =>

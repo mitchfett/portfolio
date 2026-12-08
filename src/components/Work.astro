@@ -32,6 +32,11 @@ const { projects, numbers } = Astro.props;
               </div>
             </div>
           </a>
+          {p.data.repo && (
+            <div class="grid foot">
+              <a class="link label code" href={p.data.repo}>Code on GitHub <span class="arrow">↗</span></a>
+            </div>
+          )}
         </li>
       ))}
     </ol>
@@ -43,6 +48,8 @@ const { projects, numbers } = Astro.props;
   .item:last-child { border-bottom: 1px solid var(--ink); }
   .row { padding: clamp(24px, 3.4vw, 48px) 0; align-items: start; }
   .no { grid-column: 1 / span 1; padding-top: 0.6em; }
+  .foot { margin-top: calc(-1 * clamp(12px, 2vw, 28px)); padding-bottom: clamp(24px, 3.4vw, 48px); }
+  .code { grid-column: 9 / span 4; justify-self: start; }
   .main { grid-column: 2 / span 6; }
   .side { grid-column: 9 / span 4; display: grid; gap: 12px; }
   .title { font-size: var(--t-h2); letter-spacing: -0.045em; transition: color 0.25s; }
@@ -59,5 +66,6 @@ const { projects, numbers } = Astro.props;
     .no { grid-column: 1 / span 12; padding: 0 0 10px; }
     .main { grid-column: 1 / span 12; }
     .side { grid-column: 1 / span 12; margin-top: 24px; }
+    .code { grid-column: 1 / span 12; }
   }
 </style>

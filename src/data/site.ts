@@ -71,7 +71,7 @@ export const contact = {
 
 // TODO(user): draft, edit freely.
 export const about = [
-  'I started as a pizza delivery driver in 2017. Today I run the restaurant, and I build the systems that sell to restaurants like it.',
+  'I started as a pizza delivery driver in 2017. Today I own and run the restaurant, and I build the systems that sell to restaurants like it.',
   'Eight years on the floor taught me how operators actually decide: on instinct, under time pressure, with the books done after close. ' +
     'I learned it by doing the books, running the marketing from mail-outs to Google Ads, and building the Excel food-cost tools ' +
     'that protected our margin through two years of fast inflation.',

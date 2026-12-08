@@ -1,17 +1,19 @@
 ---
 import { pillars } from '../data/site';
-import { PILLARS, type Project } from '../lib/projects';
+import { PILLARS, isPart, type Project } from '../lib/projects';
 
 interface Props { projects: Project[]; numbers: Map<string, string> }
 const { projects, numbers } = Astro.props;
 const title = (id?: string) => projects.find((p) => p.id === id)?.data.title;
+const top = projects.filter((p) => !isPart(p)).length;
+const parts = projects.length - top;
 ---
 <section class="section" id="index" aria-labelledby="index-title">
   <div class="wrap">
     <div class="section-head grid">
       <span class="label num">04</span>
       <span class="label" id="index-title">Index of everything built</span>
-      <span class="label faint num">{String(projects.length).padStart(2, '0')} entries</span>
+      <span class="label faint num">{top} projects · {parts} components</span>
     </div>
 
     <table class="table">
@@ -27,13 +29,14 @@ const title = (id?: string) => projects.find((p) => p.id === id)?.data.title;
       </thead>
       <tbody>
         {projects.map((p) => (
-          <tr data-row data-pillars={p.data.pillars.join(' ')} data-slug={p.id}>
+          <tr data-row data-pillars={p.data.pillars.join(' ')} data-slug={p.id} data-part={isPart(p) ? '' : undefined}
+            class:list={{ part: isPart(p) }}>
             <td class="label num c-no">{numbers.get(p.id)}</td>
             <th scope="row" class="c-title">
               <a href={`/work/${p.id}/`}>
                 <span class="t">{p.data.title}</span>
                 <span class="faint sub">
-                  {p.data.tier === 'flagship' ? 'Case study' : `Part of ${title(p.data.parent) ?? 'a larger build'}`}
+                  {isPart(p) ? `Part of ${title(p.data.parent)}` : p.data.tier === 'flagship' ? 'Case study' : 'Project'}
                 </span>
               </a>
             </th>
@@ -67,6 +70,9 @@ const title = (id?: string) => projects.find((p) => p.id === id)?.data.title;
   .c-title .t { font-size: 1.0625rem; letter-spacing: -0.015em; }
   .c-title a:hover .t { color: var(--red); }
   .c-title .sub { font-size: var(--t-small); font-weight: 400; }
+  tr.part .c-title a { padding-left: 18px; border-left: 1px solid var(--ink); }
+  tr.part .c-title .t { font-weight: 400; }
+  tr.part td, tr.part th { padding-top: 10px; padding-bottom: 10px; }
   .c-p { width: 7%; text-align: center !important; }
   thead .c-p { text-align: center; }
   .c-tools { font-size: var(--t-small); }

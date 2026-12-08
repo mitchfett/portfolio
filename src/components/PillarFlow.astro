@@ -1,10 +1,15 @@
 ---
 import { pillars } from '../data/site';
-import { PILLARS, type Project } from '../lib/projects';
+import { PILLARS, isPart, type Project } from '../lib/projects';
 
 interface Props { projects: Project[] }
 const { projects } = Astro.props;
-const count = (p: string) => projects.filter((x) => x.data.pillars.includes(p as never)).length;
+const tagged = (p: string) => projects.filter((x) => x.data.pillars.includes(p as never));
+const count = (p: string) => {
+  const top = tagged(p).filter((x) => !isPart(x)).length;
+  const parts = tagged(p).length - top;
+  return `${top} project${top === 1 ? '' : 's'}` + (parts ? ` · ${parts} part${parts === 1 ? '' : 's'}` : '');
+};
 ---
 <section class="section" id="pillars" aria-labelledby="pillars-title">
   <div class="wrap">
@@ -28,7 +33,7 @@ const count = (p: string) => projects.filter((x) => x.data.pillars.includes(p as
                 <span class="label sub">{p.sub}</span>
                 <span class="line muted">{p.line}</span>
                 <span class="label faint kw">{p.keywords}</span>
-                <span class="label num count">{count(key)} projects</span>
+                <span class="label num count">{count(key)}</span>
               </button>
             </li>
           );
