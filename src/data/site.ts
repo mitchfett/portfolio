@@ -71,9 +71,11 @@ export const contact = {
 
 // TODO(user): draft, edit freely.
 export const about = [
-  'I run a franchise pizzeria in Metro Vancouver and build software for independent restaurant operators. ' +
-    'These projects started from a question I live with every week: how does a company that sells to restaurants ' +
-    'find the right ones, understand them, and keep them?',
-  'Answering it properly meant building the whole system: public data in, AI research checked against its sources, ' +
-    'scores a rep can trust, CRM records routed to the right person, and numbers that show whether any of it worked.',
+  'I started as a pizza delivery driver in 2017. Today I run the restaurant, and I build the systems that sell to restaurants like it.',
+  'Eight years on the floor taught me how operators actually decide: on instinct, under time pressure, with the books done after close. ' +
+    'I learned it by doing the books, running the marketing from mail-outs to Google Ads, and building the Excel food-cost tools ' +
+    'that protected our margin through two years of fast inflation.',
+  'These projects come at the same question from the other side: how does a company that sells to restaurants find the right ones, ' +
+    'understand them, and reach them with something true? Answering it meant building the whole system, from public data to scored, ' +
+    'cited accounts routed in the CRM, and then measuring whether any of it worked.',
 ];
