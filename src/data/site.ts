@@ -63,10 +63,9 @@ export const tools: { name: string; level: 'production' | 'project' | 'learning'
   { name: 'Clay', level: 'learning' },
 ];
 
-// TODO(user): confirm what to publish here. Email and LinkedIn are left out until you choose.
 export const contact = {
-  email: '',
-  linkedin: '',
+  email: 'mitchellfetter@gmail.com',
+  linkedin: 'https://www.linkedin.com/in/mitchell-fetter-457294372',
   github: 'https://github.com/mitchfett',
 };
 
