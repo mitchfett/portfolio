@@ -1,15 +1,15 @@
 ---
 title: New-restaurant GTM pipeline
-kicker: A scheduled system that finds restaurants the week they get a licence, researches them, scores them and routes them to the right rep in HubSpot and Salesforce.
+kicker: A scheduled system that finds restaurants the week they get a licence, researches them, scores them and writes them to HubSpot every week, with Salesforce built and backfilled.
 problem: The best time to sell software to a restaurant is before it opens, but reps usually hear about an opening months late, from the same lists every competitor buys.
-metric: { value: '~320', label: 'new restaurants found every 45 days, scored and routed' }
+metric: { value: '~320', label: 'new-restaurant candidates found every 45 days, before website search and scoring' }
 metrics:
   - { value: '12', label: 'cities watched weekly, from 3 open-data formats' }
-  - { value: '~320', label: 'new restaurants found every 45 days' }
-  - { value: '5 → 21', label: 'of 51 licences matched to a verified website' }
+  - { value: '~320', label: 'new-restaurant candidates every 45 days (discovery volume, not qualified leads)' }
+  - { value: '5/51 → 21/51', label: 'licences matched to a verified website, after fixing the finder' }
   - { value: '2', label: 'CRMs written from one analysis: HubSpot and Salesforce' }
-  - { value: '64', label: 'restaurants backfilled into both CRMs in one run' }
-  - { value: '111', label: 'automated tests' }
+  - { value: '64', label: 'restaurants backfilled from HubSpot into Salesforce in one run' }
+  - { value: '111', label: 'automated tests across the repo' }
 pillars: [find, qualify, activate, measure]
 tools: [Python, HubSpot, Salesforce, Claude API, Brave Search API, FastAPI, Railway]
 tier: flagship
@@ -25,12 +25,12 @@ Every Monday a job reads new business licences from twelve cities' open-data fee
 
 For each restaurant the system finds its website (a guess first, then web search, then Claude as a judge when the search is unclear), analyses the site for ordering, loyalty and email capture, and turns that into a fit score and tier. Claude writes a one-page brief for the rep in which every claim cites a fact that was actually collected.
 
-The result lands in HubSpot as a company and in Salesforce as a Lead through one CRM interface. In Salesforce an assignment rule sends high-fit restaurants to a queue and medium-fit ones to a rep, and a Flow creates a task whenever a restaurant's tier or signals change. An hourly job analyses any record a rep gives a website.
+The result is written through one CRM interface: to HubSpot as a company on every weekly run, and to Salesforce as a Lead. The Salesforce side is built, tested and backfilled with 64 restaurants; adding it to the scheduled run is the next step. In Salesforce an assignment rule sends high-fit restaurants to a queue and medium-fit ones to a rep, and a Flow creates a task whenever a restaurant's tier or signals change. An hourly job analyses any record a rep gives a website.
 
 ## Result
 
-- About 320 new restaurants every 45 days across Metro Vancouver, Calgary, Edmonton and Toronto, against about 60 when it covered five cities.
-- Website match rate went from 5 to 21 of 51 licences after fixing the finder, with no wrong-business matches on a hand check.
+- About 320 new-restaurant candidates every 45 days across Metro Vancouver, Calgary, Edmonton and Toronto, against about 60 when it covered five cities. That is discovery volume: each candidate still has to have a findable website and a fit score before it is a lead worth a rep’s time.
+- Website matches went from 5 of 51 licences to 21 of 51 after fixing the finder (9 by domain guess, 2 by search, 5 by search plus Claude), with no wrong-business matches on a hand check. Most of the rest are brand-new restaurants with no website yet, which is why they are searched again every 28 days.
 - A rep opens a Lead that already has its ordering setup, retention gaps, score and a cited brief, routed to them.
 
 ## What broke

@@ -4,7 +4,8 @@ import PillarFlow from '../components/PillarFlow.astro';
 import Work from '../components/Work.astro';
 import IndexTable from '../components/IndexTable.astro';
 import Coverage from '../components/Coverage.astro';
-import { about, certs, contact, headline, intro, proof, site } from '../data/site';
+import Engineering from '../components/Engineering.astro';
+import { about, aboutHeading, availability, certs, contact, headline, intro, proof, site } from '../data/site';
 import { allProjects, catalogue } from '../lib/projects';
 
 const projects = await allProjects();
@@ -39,6 +40,7 @@ const flagships = projects.filter((p) => p.data.tier === 'flagship');
   </section>
 
   <PillarFlow projects={projects} />
+  <Engineering />
   <Work projects={flagships} numbers={numbers} />
   <IndexTable projects={projects} numbers={numbers} />
   <Coverage projects={projects} />
@@ -46,11 +48,12 @@ const flagships = projects.filter((p) => p.data.tier === 'flagship');
   <section class="section" id="about" aria-labelledby="about-title">
     <div class="wrap">
       <div class="section-head grid">
-        <span class="label num">06</span>
+        <span class="label num">07</span>
         <span class="label" id="about-title">About</span>
         <span class="label faint">{site.place}</span>
       </div>
       <div class="grid">
+        <h2 class="about-h" data-rise>{aboutHeading}</h2>
         <div class="about" data-rise>
           {about.map((para, i) => <p class={i === 0 ? 'big' : 'muted'}>{para}</p>)}
           {certs.length > 0 && (
@@ -68,12 +71,16 @@ const flagships = projects.filter((p) => p.data.tier === 'flagship');
   <section class="section" id="contact" aria-labelledby="contact-title">
     <div class="wrap">
       <div class="section-head grid">
-        <span class="label num">07</span>
+        <span class="label num">08</span>
         <span class="label" id="contact-title">Contact</span>
-        <span class="label faint">Open to GTM Engineering, RevOps and Applied AI roles</span>
+        <span class="label faint">Email is quickest</span>
       </div>
       <div class="contact grid">
-        <p class="ask" data-rise>Let’s talk about the system you need built.</p>
+        <div class="ask-wrap" data-rise>
+          <p class="avail label"><span class="pulse" aria-hidden="true"></span>{availability}</p>
+          <p class="ask">Let’s talk about the system you need built.</p>
+          {contact.email && <a class="email" href={`mailto:${contact.email}`}>{contact.email}</a>}
+        </div>
         <ul class="links label">
           {contact.email && <li><a class="link" href={`mailto:${contact.email}`}>Email <span class="arrow">→</span></a></li>}
           {contact.linkedin && <li><a class="link" href={contact.linkedin}>LinkedIn <span class="arrow">→</span></a></li>}
@@ -105,6 +112,10 @@ const flagships = projects.filter((p) => p.data.tier === 'flagship');
   .stat:first-child .value { color: var(--red); }
   .stat dt { max-width: 26ch; }
 
+  .about-h {
+    grid-column: 1 / span 12; font-size: var(--t-h2); font-weight: 600; letter-spacing: -0.045em; line-height: 0.95;
+    max-width: 16ch; margin-bottom: clamp(28px, 4vw, 48px);
+  }
   .about { grid-column: 3 / span 8; display: grid; gap: 24px; }
   .about .big { font-size: var(--t-h3); line-height: 1.12; letter-spacing: -0.03em; font-weight: 500; }
   .about .muted { font-size: var(--t-lead); line-height: 1.35; max-width: 40ch; }
@@ -112,7 +123,15 @@ const flagships = projects.filter((p) => p.data.tier === 'flagship');
   .certs li { display: flex; flex-wrap: wrap; gap: 6px 14px; align-items: baseline; font-weight: 500; }
   .certs .label:first-child { color: var(--red); }
 
-  .ask { grid-column: 1 / span 8; font-size: var(--t-h2); font-weight: 600; letter-spacing: -0.045em; line-height: 0.95; }
+  .ask-wrap { grid-column: 1 / span 8; display: grid; gap: 18px; justify-items: start; }
+  .ask { font-size: var(--t-h2); font-weight: 600; letter-spacing: -0.045em; line-height: 0.95; }
+  .avail { display: inline-flex; align-items: center; gap: 10px; }
+  .pulse { width: 8px; height: 8px; border-radius: 50%; background: var(--red); }
+  .email {
+    font-size: var(--t-lead); letter-spacing: -0.015em; border-bottom: 1px solid var(--ink); padding-bottom: 2px;
+    transition: color 0.2s, border-color 0.2s;
+  }
+  .email:hover { color: var(--red); border-color: var(--red); }
   .links { grid-column: 10 / span 3; display: grid; gap: 14px; align-content: end; justify-items: start; }
 
   @media (max-width: 860px) {
@@ -120,7 +139,7 @@ const flagships = projects.filter((p) => p.data.tier === 'flagship');
     .cta { grid-column: 1 / span 12; justify-self: start; margin-top: 20px; }
     .stat { grid-column: span 6; margin-bottom: 28px; }
     .about { grid-column: 1 / span 12; }
-    .ask { grid-column: 1 / span 12; }
+    .ask-wrap { grid-column: 1 / span 12; }
     .links { grid-column: 1 / span 12; margin-top: 28px; }
   }
 </style>

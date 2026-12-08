@@ -1,6 +1,6 @@
 ---
 title: Salesforce routing and signal alerts
-kicker: Lead fields, an assignment rule, a record-triggered Flow and a pipeline dashboard in a Salesforce org.
+kicker: Lead fields, an assignment rule, a record-triggered Flow and a pipeline dashboard in a Salesforce org. Built, tested and backfilled; joining the scheduled run next.
 problem: A scored Lead is only useful if it reaches the right rep, and the rep hears when something about the account changes.
 metric: { value: '14', label: 'custom Lead fields, created by code with a permission set' }
 pillars: [activate, measure]

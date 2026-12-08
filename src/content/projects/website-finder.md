@@ -2,7 +2,7 @@
 title: Website finder
 kicker: Finds a new restaurant's own website from just a name and an address, and refuses to guess when it isn't sure.
 problem: A licence has a name and an address but no website, and new restaurants often don't have one yet.
-metric: { value: '5 → 21', label: 'of 51 licences matched to a verified website' }
+metric: { value: '5/51 → 21/51', label: 'licences matched to a verified website' }
 pillars: [find]
 tools: [Python, Brave Search API, Claude API]
 tier: build
@@ -21,4 +21,4 @@ repo: https://github.com/mitchfett/local-business-prospect-scoring
 
 ## What broke
 
-The first version matched about 10% of restaurants. The cause was a single 35-second time budget shared across the whole weekly run, so later restaurants got no time at all. With a fresh budget per restaurant plus search and the judge, matches went from 5 to 21 of 51, with no wrong-business matches on a hand check.
+The first version matched about 10% of restaurants. The cause was a single 35-second time budget shared across the whole weekly run, so later restaurants got no time at all. With a fresh budget per restaurant plus search and the judge, matches went from 5 of 51 to 21 of 51, with no wrong-business matches on a hand check.

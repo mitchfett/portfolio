@@ -1,0 +1,44 @@
+---
+import { engineering } from '../data/site';
+---
+<section class="section" id="built" aria-labelledby="built-title">
+  <div class="wrap">
+    <div class="section-head grid">
+      <span class="label num">03</span>
+      <span class="label" id="built-title">How it’s built</span>
+      <span class="label faint">Every item is in the pipeline repo</span>
+    </div>
+    <div class="eng grid">
+      <p class="eng-title" data-rise>Built like software, not a chain of no-code tools.</p>
+      <ul class="eng-list">
+        {engineering.map((e) => (
+          <li data-row>
+            <span class="en">{e.name}</span>
+            <span class="el muted">{e.line}</span>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </div>
+</section>
+
+<style>
+  .eng { align-items: start; }
+  .eng-title {
+    grid-column: 1 / span 3; font-size: var(--t-lead); line-height: 1.25; letter-spacing: -0.015em; max-width: 18ch;
+  }
+  .eng-list {
+    grid-column: 4 / span 9; list-style: none; margin: 0; padding: 0;
+    display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: var(--gutter);
+  }
+  .eng-list li { border-top: 1px solid var(--ink); padding: 10px 0 20px; display: grid; gap: 4px; align-content: start; }
+  .en { font-weight: 600; letter-spacing: -0.01em; }
+  .el { font-size: var(--t-small); line-height: 1.4; }
+  @media (max-width: 860px) {
+    .eng-title { grid-column: 1 / span 12; margin-bottom: 16px; max-width: none; }
+    .eng-list { grid-column: 1 / span 12; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+  @media (max-width: 520px) {
+    .eng-list { grid-template-columns: 1fr; }
+  }
+</style>

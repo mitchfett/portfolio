@@ -13,15 +13,15 @@ export const site = {
 export const headline = ['I build the systems', 'that find, qualify', 'and route revenue.'];
 
 export const intro =
-  'Restaurant operator turned GTM engineer. I turn public data into scored, researched accounts ' +
-  'that land in the right rep’s queue in HubSpot and Salesforce, and I measure what happens next.';
+  'Restaurant operator turned GTM engineer. I build the pipelines that turn public data into scored, researched ' +
+  'accounts in the CRM, routed to the right rep. Restaurants are my first market; the systems carry to others.';
 
 /** The proof strip: real numbers only, each one explainable on a call. */
 export const proof = [
   { value: '12', label: 'cities watched weekly for new restaurant licences' },
-  { value: '~320', label: 'new restaurants found every 45 days' },
-  { value: '2', label: 'CRMs synced from one pipeline: HubSpot and Salesforce' },
-  { value: '108/110', label: 'AI-cited facts verified word for word by code' },
+  { value: '~320', label: 'new-restaurant candidates found every 45 days, before scoring' },
+  { value: '2', label: 'CRMs from one pipeline: HubSpot runs weekly, Salesforce built and backfilled' },
+  { value: '108/110', label: 'AI-written quotes found word for word on the source page, checked by code' },
 ];
 
 export const pillars = {
@@ -52,16 +52,28 @@ export const tools: { name: string; level: 'production' | 'project' | 'learning'
   { name: 'Python', level: 'production' },
   { name: 'HubSpot', level: 'production' },
   { name: 'Claude API', level: 'production' },
+  { name: 'FastAPI', level: 'production' },
+  { name: 'Railway', level: 'production' },
+  { name: 'Brave Search API', level: 'production' },
   { name: 'Salesforce', level: 'project' },
-  { name: 'FastAPI', level: 'project' },
-  { name: 'Railway', level: 'project' },
-  { name: 'Brave Search API', level: 'project' },
   { name: 'SQL', level: 'project' },
   { name: 'Streamlit', level: 'project' },
   { name: 'Google Places API', level: 'project' },
   { name: 'Power BI', level: 'project' },
   { name: 'Clay', level: 'learning' },
 ];
+
+/** Engineering practices shown on the home page. Each one is in the pipeline repo. */
+export const engineering = [
+  { name: 'Scheduled jobs', line: 'Weekly licence intake and an hourly queue, on Railway' },
+  { name: 'Idempotent writes', line: 'Upserts on unique keys, so a re-run never duplicates a record' },
+  { name: 'Retries and backoff', line: 'On rate limits and server errors; Salesforce re-authenticates itself' },
+  { name: 'Confidence gates', line: 'AI choices accepted only at high confidence; the rest go to a person' },
+  { name: 'Grounded AI', line: 'Briefs may only cite facts that were collected, by id' },
+  { name: '111 tests', line: 'Automated, covering feeds, scoring, both CRMs and the briefs' },
+];
+
+export const availability = 'Open to GTM Engineering, RevOps and Applied AI roles';
 
 export const contact = {
   email: 'mitchellfetter@gmail.com',
@@ -74,13 +86,15 @@ export const certs = [
   { name: 'Inbound Sales', by: 'HubSpot Academy', valid: 'to Aug 2027' },
 ];
 
+export const aboutHeading = 'From restaurant operations to revenue engineering.';
+
 export const about = [
-  'I started as a pizza delivery driver in 2017. Today I own and run the restaurant, and I build the systems that sell to restaurants like it.',
-  'Eight years on the floor taught me how operators actually decide: on instinct, under time pressure, with the books done after close. ' +
-    'I learned it by doing the books, running the marketing from mail-outs to Google Ads, and building the Excel food-cost tools ' +
-    'that protected our margin through two years of fast inflation. Those spreadsheets became Cogsr, ' +
-    'the food-cost software I founded and run in my own kitchen.',
-  'These projects come at the same question from the other side: how does a company that sells to restaurants find the right ones, ' +
-    'understand them, and reach them with something true? Answering it meant building the whole system, from public data to scored, ' +
-    'cited accounts routed in the CRM, and then measuring whether any of it worked.',
+  'I started as a pizza delivery driver in 2017. Today I own and run the restaurant: the P&L, labour, food cost, ' +
+    'suppliers, and every campaign that brings guests through the door.',
+  'Nearly a decade on the floor showed me which problems software should be solving. I built Excel food-cost tools that ' +
+    'protected our margin through two years of fast inflation, and those spreadsheets became Cogsr, the food-cost software ' +
+    'I founded and run in my own kitchen.',
+  'Selling Cogsr put me on the other side of the table, and that is the work I do now: data pipelines, AI research tools, ' +
+    'lead scoring and CRM automation that find the right accounts and get them to the right rep. Restaurants are where I ' +
+    'started, not the limit. The account-brief engine already runs a second pack for B2B SaaS companies.',
 ];

@@ -11,7 +11,7 @@ const base = onHome ? '' : '/';
       <a href={`${base}#work`}>Work</a>
       <a href={`${base}#index`}>Index</a>
       <a href={`${base}#about`}>About</a>
-      <a href={`${base}#contact`}>Contact</a>
+      <a class="cta" href={`${base}#contact`}><span class="dot" aria-hidden="true"></span>Open to roles</a>
     </nav>
   </div>
 </header>
@@ -28,6 +28,8 @@ const base = onHome ? '' : '/';
   .role { grid-column: 4 / span 3; }
   .nav { grid-column: 7 / span 6; display: flex; justify-content: flex-end; gap: clamp(14px, 2vw, 32px); }
   .nav a:hover { color: var(--red); }
+  .cta { display: inline-flex; align-items: center; gap: 7px; color: var(--ink); }
+  .cta .dot { width: 7px; height: 7px; border-radius: 50%; background: var(--red); }
   @media (max-width: 760px) {
     .name { grid-column: 1 / span 6; }
     .role { display: none; }

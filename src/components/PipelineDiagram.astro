@@ -6,7 +6,7 @@ const stations = [
   { name: 'Analyzer API', sub: ['ordering, loyalty,', 'email → fit score'] },
   { name: 'Account brief', sub: ['Claude; every', 'fact cited'] },
   { name: 'CRM interface', sub: ['analyse once,', 'write to both CRMs'] },
-  { name: 'Routing + Flow', sub: ['high → queue,', 'task on signal change'] },
+  { name: 'Routing + Flow', sub: ['Salesforce: high → queue,', 'task on signal change'] },
   { name: 'Dashboard', sub: ['tier, city,', 'open tasks'] },
   { name: 'Outcomes', sub: ['next: did high-fit', 'restaurants convert?'], next: true },
 ];
@@ -47,7 +47,7 @@ const last = stations.length - 1;
     </svg>
   </div>
   <figcaption class="label faint">
-    The running system, left to right. Solid line: live on a weekly and hourly schedule. Dashed: planned.
+    The system, left to right. Solid: built and running; the scheduled run writes to HubSpot, and Salesforce is built and backfilled, joining the schedule next. Dashed: planned.
   </figcaption>
 </figure>
 

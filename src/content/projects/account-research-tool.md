@@ -6,7 +6,7 @@ metric: { value: '18 / 22', label: 'hand-checked facts right, 0 wrong, 4 marked 
 metrics:
   - { value: '95%', label: 'ordering setup agrees with reviewed labels (56 of 59)' }
   - { value: '0', label: 'wrong facts in 22 checked by hand in a live browser' }
-  - { value: '108 / 110', label: 'brief quotes found word for word on the site, checked by code' }
+  - { value: '108 / 110', label: 'AI-written quotes found word for word on the fetched page, checked by code (a source check, not a fact check)' }
   - { value: '0 / 20', label: 'emails stating a missing feature as fact' }
   - { value: '5–30 s', label: 'per restaurant' }
   - { value: '~5¢', label: 'per brief' }
