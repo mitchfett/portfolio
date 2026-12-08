@@ -1,0 +1,116 @@
+---
+import Base from '../layouts/Base.astro';
+import PillarFlow from '../components/PillarFlow.astro';
+import Work from '../components/Work.astro';
+import IndexTable from '../components/IndexTable.astro';
+import Coverage from '../components/Coverage.astro';
+import { about, contact, headline, intro, proof, site } from '../data/site';
+import { allProjects, catalogue } from '../lib/projects';
+
+const projects = await allProjects();
+const numbers = catalogue(projects);
+const flagships = projects.filter((p) => p.data.tier === 'flagship');
+---
+<Base>
+  <section class="hero" data-hero>
+    <div class="wrap">
+      <div class="section-head grid">
+        <span class="label num">01</span>
+        <span class="label">{site.role}</span>
+        <span class="label faint">Find → Qualify → Activate → Measure</span>
+      </div>
+      <h1 class="display">
+        {headline.map((line) => <span class="reveal-line"><span>{line}</span></span>)}
+      </h1>
+      <div class="grid below">
+        <p class="lead" data-hero-fade>{intro}</p>
+        <a class="link cta label" href="#work" data-hero-fade>See the work <span class="arrow">↓</span></a>
+      </div>
+
+      <dl class="proof grid" aria-label="Proof in numbers">
+        {proof.map((p) => (
+          <div class="stat" data-hero-fade>
+            <dt class="label muted">{p.label}</dt>
+            <dd class="num value" data-count>{p.value}</dd>
+          </div>
+        ))}
+      </dl>
+    </div>
+  </section>
+
+  <PillarFlow projects={projects} />
+  <Work projects={flagships} numbers={numbers} />
+  <IndexTable projects={projects} numbers={numbers} />
+  <Coverage projects={projects} />
+
+  <section class="section" id="about" aria-labelledby="about-title">
+    <div class="wrap">
+      <div class="section-head grid">
+        <span class="label num">06</span>
+        <span class="label" id="about-title">About</span>
+        <span class="label faint">{site.place}</span>
+      </div>
+      <div class="grid">
+        <div class="about" data-rise>
+          {about.map((para, i) => <p class={i === 0 ? 'big' : 'muted'}>{para}</p>)}
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="contact" aria-labelledby="contact-title">
+    <div class="wrap">
+      <div class="section-head grid">
+        <span class="label num">07</span>
+        <span class="label" id="contact-title">Contact</span>
+        <span class="label faint">Open to GTM Engineering, RevOps and Applied AI roles</span>
+      </div>
+      <div class="contact grid">
+        <p class="ask" data-rise>Let’s talk about the system you need built.</p>
+        <ul class="links label">
+          {contact.email && <li><a class="link" href={`mailto:${contact.email}`}>Email <span class="arrow">→</span></a></li>}
+          {contact.linkedin && <li><a class="link" href={contact.linkedin}>LinkedIn <span class="arrow">→</span></a></li>}
+          <li><a class="link" href={contact.github}>GitHub <span class="arrow">→</span></a></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .hero { padding-top: clamp(28px, 4vw, 56px); }
+  .display {
+    font-size: var(--t-display); letter-spacing: -0.055em; line-height: 0.88; font-weight: 600;
+    margin-top: clamp(8px, 2vw, 24px);
+  }
+  .below { margin-top: clamp(28px, 4vw, 56px); align-items: end; }
+  .lead { grid-column: 1 / span 6; font-size: var(--t-lead); line-height: 1.3; letter-spacing: -0.015em; }
+  .cta { grid-column: 10 / span 3; justify-self: end; }
+  .proof { margin: clamp(56px, 8vw, 120px) 0 0; }
+  .stat {
+    grid-column: span 3; border-top: 1px solid var(--ink); padding-top: 12px;
+    display: grid; grid-template-areas: 'v' 'l'; align-content: start; gap: 10px;
+  }
+  .stat dd { grid-area: v; }
+  .stat dt { grid-area: l; }
+  .stat dd { margin: 0; }
+  .value { font-size: var(--t-h2); font-weight: 600; letter-spacing: -0.05em; line-height: 0.9; }
+  .stat:first-child .value { color: var(--red); }
+  .stat dt { max-width: 26ch; }
+
+  .about { grid-column: 3 / span 8; display: grid; gap: 24px; }
+  .about .big { font-size: var(--t-h3); line-height: 1.12; letter-spacing: -0.03em; font-weight: 500; }
+  .about .muted { font-size: var(--t-lead); line-height: 1.35; max-width: 40ch; }
+
+  .ask { grid-column: 1 / span 8; font-size: var(--t-h2); font-weight: 600; letter-spacing: -0.045em; line-height: 0.95; }
+  .links { grid-column: 10 / span 3; display: grid; gap: 14px; align-content: end; justify-items: start; }
+
+  @media (max-width: 860px) {
+    .lead { grid-column: 1 / span 12; }
+    .cta { grid-column: 1 / span 12; justify-self: start; margin-top: 20px; }
+    .stat { grid-column: span 6; margin-bottom: 28px; }
+    .about { grid-column: 1 / span 12; }
+    .ask { grid-column: 1 / span 12; }
+    .links { grid-column: 1 / span 12; margin-top: 28px; }
+  }
+</style>

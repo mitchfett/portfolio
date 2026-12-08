@@ -1,0 +1,84 @@
+---
+import { pillars } from '../data/site';
+import { PILLARS, type Project } from '../lib/projects';
+
+interface Props { projects: Project[]; numbers: Map<string, string> }
+const { projects, numbers } = Astro.props;
+const title = (id?: string) => projects.find((p) => p.id === id)?.data.title;
+---
+<section class="section" id="index" aria-labelledby="index-title">
+  <div class="wrap">
+    <div class="section-head grid">
+      <span class="label num">04</span>
+      <span class="label" id="index-title">Index of everything built</span>
+      <span class="label faint num">{String(projects.length).padStart(2, '0')} entries</span>
+    </div>
+
+    <table class="table">
+      <caption class="sr">All projects with the stages of the funnel each one covers</caption>
+      <thead>
+        <tr class="label">
+          <th scope="col" class="c-no">No.</th>
+          <th scope="col" class="c-title">Project</th>
+          {PILLARS.map((k) => <th scope="col" class="c-p" data-short={pillars[k].name[0]}>{pillars[k].name}</th>)}
+          <th scope="col" class="c-tools">Stack</th>
+          <th scope="col" class="c-year">Year</th>
+        </tr>
+      </thead>
+      <tbody>
+        {projects.map((p) => (
+          <tr data-row data-pillars={p.data.pillars.join(' ')} data-slug={p.id}>
+            <td class="label num c-no">{numbers.get(p.id)}</td>
+            <th scope="row" class="c-title">
+              <a href={`/work/${p.id}/`}>
+                <span class="t">{p.data.title}</span>
+                <span class="faint sub">
+                  {p.data.tier === 'flagship' ? 'Case study' : `Part of ${title(p.data.parent) ?? 'a larger build'}`}
+                </span>
+              </a>
+            </th>
+            {PILLARS.map((k) => (
+              <td class="c-p">
+                {p.data.pillars.includes(k)
+                  ? <span class="mark on" aria-label="yes"></span>
+                  : <span class="mark" aria-label="no"></span>}
+              </td>
+            ))}
+            <td class="c-tools faint">{p.data.tools.join(' · ')}</td>
+            <td class="label num c-year">{p.data.year}</td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<style>
+  .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+  .table { width: 100%; border-collapse: collapse; }
+  thead th { text-align: left; font-weight: 500; padding: 0 8px 10px 0; border-bottom: 2px solid var(--ink); }
+  td, tbody th { padding: 16px 8px 16px 0; border-bottom: 1px solid var(--hair); vertical-align: top; text-align: left; }
+  tbody tr { transition: opacity 0.3s, background 0.2s; }
+  tbody tr:hover { background: rgba(13, 13, 13, 0.035); }
+  tbody tr:global(.dim) { opacity: 0.18; }
+  .c-no { width: 5%; }
+  .c-title { width: 34%; font-weight: 500; }
+  .c-title a { display: grid; gap: 2px; }
+  .c-title .t { font-size: 1.0625rem; letter-spacing: -0.015em; }
+  .c-title a:hover .t { color: var(--red); }
+  .c-title .sub { font-size: var(--t-small); font-weight: 400; }
+  .c-p { width: 7%; text-align: center !important; }
+  thead .c-p { text-align: center; }
+  .c-tools { font-size: var(--t-small); }
+  thead .c-tools { font-size: var(--t-label); }
+  .c-year { width: 6%; text-align: right !important; padding-right: 0; }
+  .mark { display: inline-block; width: 10px; height: 10px; margin-top: 6px; border-radius: 50%; border: 1px solid var(--hair); }
+  .mark.on { background: var(--ink); border-color: var(--ink); }
+  tbody tr:hover .mark.on { background: var(--red); border-color: var(--red); }
+  @media (max-width: 860px) {
+    .c-tools, .c-year { display: none; }
+    .c-title { width: auto; }
+    thead .c-p { font-size: 0; }
+    thead .c-p::after { content: attr(data-short); font-size: var(--t-label); }
+  }
+</style>

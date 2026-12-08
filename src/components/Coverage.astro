@@ -1,0 +1,80 @@
+---
+import { pillars, tools } from '../data/site';
+import { PILLARS, type Project } from '../lib/projects';
+
+interface Props { projects: Project[] }
+const { projects } = Astro.props;
+// how many projects use each tool at each stage, computed from the project tags
+const n = (tool: string, pillar: string) =>
+  projects.filter((p) => p.data.tools.includes(tool) && p.data.pillars.includes(pillar as never)).length;
+const LEVEL = { production: 'Runs in production', project: 'Used in projects', learning: 'Learning' } as const;
+---
+<section class="section" id="coverage" aria-labelledby="coverage-title">
+  <div class="wrap">
+    <div class="section-head grid">
+      <span class="label num">05</span>
+      <span class="label" id="coverage-title">Tools × stages</span>
+      <span class="label faint">Built from the project tags</span>
+    </div>
+
+    <div class="grid">
+      <p class="intro muted" data-rise>
+        Each square counts the projects that use a tool at that stage. Levels are deliberate:{' '}
+        <strong>production</strong> means it runs in a live, scheduled system.
+      </p>
+      <div class="matrix" role="table" aria-label="Projects per tool and stage">
+        <div class="r head label" role="row">
+          <span role="columnheader">Tool</span>
+          {PILLARS.map((k) => <span role="columnheader" class="c">{pillars[k].name}</span>)}
+          <span role="columnheader" class="lvl">Level</span>
+        </div>
+        {tools.map((t) => (
+          <div class="r" role="row" data-row>
+            <span role="rowheader" class="tool">{t.name}</span>
+            {PILLARS.map((k) => {
+              const v = n(t.name, k);
+              return (
+                <span role="cell" class="c">
+                  <span class={`sq s${Math.min(v, 3)}`} title={`${v} project${v === 1 ? '' : 's'}`}>
+                    {v > 0 ? <span class="num">{v}</span> : <span class="sr">0</span>}
+                  </span>
+                </span>
+              );
+            })}
+            <span role="cell" class={`lvl label ${t.level}`}>{LEVEL[t.level]}</span>
+          </div>
+        ))}
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .intro { grid-column: 1 / span 3; font-size: var(--t-small); max-width: 32ch; }
+  .intro strong { color: var(--ink); font-weight: 600; }
+  .matrix { grid-column: 5 / span 8; }
+  .r {
+    display: grid; grid-template-columns: minmax(0, 3fr) repeat(4, minmax(0, 1fr)) minmax(0, 2.2fr);
+    align-items: center; column-gap: var(--gutter); padding: 9px 0; border-bottom: 1px solid var(--hair);
+  }
+  .r.head { border-bottom: 2px solid var(--ink); padding-top: 0; }
+  .tool { font-weight: 500; letter-spacing: -0.01em; }
+  .c { display: flex; justify-content: center; }
+  .sq {
+    width: 30px; height: 30px; display: grid; place-items: center; font-size: var(--t-label); font-weight: 600;
+    border: 1px solid var(--hair);
+  }
+  .s1 { background: rgba(13, 13, 13, 0.14); border-color: transparent; }
+  .s2 { background: rgba(13, 13, 13, 0.45); border-color: transparent; color: var(--paper); }
+  .s3 { background: var(--ink); border-color: var(--ink); color: var(--paper); }
+  .lvl { text-align: right; }
+  .lvl.production { color: var(--red); }
+  .lvl.learning { color: var(--ink-3); }
+  .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+  @media (max-width: 860px) {
+    .intro { grid-column: 1 / span 12; margin-bottom: 24px; }
+    .matrix { grid-column: 1 / span 12; }
+    .sq { width: 24px; height: 24px; }
+    .r { grid-template-columns: minmax(0, 2.4fr) repeat(4, minmax(0, 1fr)) minmax(0, 1.6fr); }
+  }
+</style>

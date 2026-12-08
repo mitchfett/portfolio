@@ -1,0 +1,63 @@
+---
+import { pillars } from '../data/site';
+import type { Project } from '../lib/projects';
+
+interface Props { projects: Project[]; numbers: Map<string, string> }
+const { projects, numbers } = Astro.props;
+---
+<section class="section" id="work" aria-labelledby="work-title">
+  <div class="wrap">
+    <div class="section-head grid">
+      <span class="label num">03</span>
+      <span class="label" id="work-title">Selected work</span>
+      <span class="label faint num">{String(projects.length).padStart(2, '0')} case studies</span>
+    </div>
+
+    <ol class="list">
+      {projects.map((p) => (
+        <li class="item" data-pillars={p.data.pillars.join(' ')} data-slug={p.id} data-rise>
+          <a class="row grid" href={`/work/${p.id}/`}>
+            <span class="label num no">{numbers.get(p.id)}</span>
+            <div class="main">
+              <h3 class="title">{p.data.title}<span class="arrow" aria-hidden="true"> →</span></h3>
+              <p class="kicker muted">{p.data.kicker}</p>
+            </div>
+            <div class="side">
+              <p class="metric num"><span>{p.data.metric.value}</span></p>
+              <p class="label metric-label">{p.data.metric.label}</p>
+              <p class="problem">{p.data.problem}</p>
+              <div class="tags">
+                {p.data.pillars.map((k) => <span class="tag pillar">{pillars[k].name}</span>)}
+                {p.data.tools.slice(0, 4).map((t) => <span class="tag">{t}</span>)}
+              </div>
+            </div>
+          </a>
+        </li>
+      ))}
+    </ol>
+  </div>
+</section>
+
+<style>
+  .item { border-top: 1px solid var(--ink); transition: opacity 0.3s; }
+  .item:last-child { border-bottom: 1px solid var(--ink); }
+  .row { padding: clamp(24px, 3.4vw, 48px) 0; align-items: start; }
+  .no { grid-column: 1 / span 1; padding-top: 0.6em; }
+  .main { grid-column: 2 / span 6; }
+  .side { grid-column: 9 / span 4; display: grid; gap: 12px; }
+  .title { font-size: var(--t-h2); letter-spacing: -0.045em; transition: color 0.25s; }
+  .title .arrow { font-weight: 400; color: var(--red); opacity: 0; transition: opacity 0.25s, transform 0.3s; }
+  .kicker { margin-top: 16px; font-size: var(--t-lead); line-height: 1.25; max-width: 30ch; letter-spacing: -0.01em; }
+  .metric { font-size: var(--t-h3); font-weight: 600; letter-spacing: -0.04em; line-height: 1; color: var(--red); }
+  .metric-label { margin-top: -4px; max-width: 34ch; }
+  .problem { color: var(--ink-2); font-size: var(--t-small); line-height: 1.5; max-width: 46ch; }
+  .tags { margin-top: 4px; }
+  .row:hover .title { color: var(--red); }
+  .row:hover .title .arrow { opacity: 1; }
+  .item:global(.dim) { opacity: 0.18; }
+  @media (max-width: 860px) {
+    .no { grid-column: 1 / span 12; padding: 0 0 10px; }
+    .main { grid-column: 1 / span 12; }
+    .side { grid-column: 1 / span 12; margin-top: 24px; }
+  }
+</style>

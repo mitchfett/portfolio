@@ -1,0 +1,59 @@
+---
+// The GTM pipeline as a transit line: each station is a stage of the running system, grouped by pillar.
+const stations = [
+  { name: 'Licence feeds', sub: ['12 cities, weekly', '3 open-data formats'] },
+  { name: 'Website finder', sub: ['guess, search,', 'Claude judge'] },
+  { name: 'Analyzer API', sub: ['ordering, loyalty,', 'email → fit score'] },
+  { name: 'Account brief', sub: ['Claude; every', 'fact cited'] },
+  { name: 'CRM interface', sub: ['analyse once,', 'write to both CRMs'] },
+  { name: 'Routing + Flow', sub: ['high → queue,', 'task on signal change'] },
+  { name: 'Dashboard', sub: ['tier, city,', 'open tasks'] },
+  { name: 'Outcomes', sub: ['next: did high-fit', 'restaurants convert?'], next: true },
+];
+const groups = [
+  { name: 'Find', from: 0, to: 1 },
+  { name: 'Qualify', from: 2, to: 3 },
+  { name: 'Activate', from: 4, to: 5 },
+  { name: 'Measure', from: 6, to: 7 },
+];
+const x0 = 30, gap = 145, y = 120;
+const x = (i: number) => x0 + i * gap;
+const last = stations.length - 1;
+---
+<figure class="diagram">
+  <div class="scroll">
+    <svg viewBox="0 0 1200 250" role="img"
+      aria-label="Pipeline: licence feeds, website finder, analyzer API, account brief, CRM interface, routing and Flow, dashboard, then outcome tracking (planned). Grouped as Find, Qualify, Activate, Measure.">
+      {groups.map((g) => (
+        <g>
+          <line x1={x(g.from) - 10} x2={x(g.to) + 10} y1="40" y2="40" stroke="currentColor" stroke-width="1" />
+          <line x1={x(g.from) - 10} x2={x(g.from) - 10} y1="40" y2="50" stroke="currentColor" stroke-width="1" />
+          <line x1={x(g.to) + 10} x2={x(g.to) + 10} y1="40" y2="50" stroke="currentColor" stroke-width="1" />
+          <text x={x(g.from) - 10} y="28" font-size="12" font-weight="600" letter-spacing="0.08em" fill="currentColor">{g.name.toUpperCase()}</text>
+        </g>
+      ))}
+      <line x1={x(0)} x2={x(last - 1)} y1={y} y2={y} stroke="#e1251b" stroke-width="6" />
+      <line x1={x(last - 1)} x2={x(last)} y1={y} y2={y} stroke="#e1251b" stroke-width="6" stroke-dasharray="8 7" />
+      {stations.map((s, i) => (
+        <g>
+          <circle cx={x(i)} cy={y} r="11" fill="var(--paper, #f3f1ec)" stroke="currentColor" stroke-width={s.next ? 2 : 3}
+            stroke-dasharray={s.next ? '3 3' : undefined} />
+          <text x={x(i) - 10} y={y + 42} font-size="15" font-weight="600" fill="currentColor">{s.name}</text>
+          {s.sub.map((line, j) => (
+            <text x={x(i) - 10} y={y + 62 + j * 17} font-size="12.5" fill="currentColor" opacity="0.62">{line}</text>
+          ))}
+        </g>
+      ))}
+    </svg>
+  </div>
+  <figcaption class="label faint">
+    The running system, left to right. Solid line: live on a weekly and hourly schedule. Dashed: planned.
+  </figcaption>
+</figure>
+
+<style>
+  .diagram { margin: 0; }
+  .scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+  svg { min-width: 880px; width: 100%; color: var(--ink); font-family: var(--font); }
+  figcaption { margin-top: 12px; }
+</style>

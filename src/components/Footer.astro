@@ -1,0 +1,20 @@
+---
+import { site } from '../data/site';
+const year = new Date().getFullYear();
+---
+<footer class="footer">
+  <div class="wrap grid label">
+    <span class="a">© {year} {site.name}</span>
+    <span class="b faint">Built with Astro · Set in Inter Tight</span>
+    <a class="c" href="#main">Back to top ↑</a>
+  </div>
+</footer>
+
+<style>
+  .footer { margin-top: clamp(80px, 10vw, 180px); padding: 20px 0 28px; border-top: 2px solid var(--rule); }
+  .a { grid-column: 1 / span 4; }
+  .b { grid-column: 5 / span 4; }
+  .c { grid-column: 9 / span 4; text-align: right; }
+  .c:hover { color: var(--red); }
+  @media (max-width: 760px) { .a { grid-column: 1 / span 7; } .b { display: none; } .c { grid-column: 8 / span 5; } }
+</style>
