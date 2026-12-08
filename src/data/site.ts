@@ -69,7 +69,11 @@ export const contact = {
   github: 'https://github.com/mitchfett',
 };
 
-// TODO(user): draft, edit freely.
+// Only current certifications. HubSpot Sales Software (Jul 2025) expired Aug 2026: add it back once renewed.
+export const certs = [
+  { name: 'Inbound Sales', by: 'HubSpot Academy', valid: 'to Aug 2027' },
+];
+
 export const about = [
   'I started as a pizza delivery driver in 2017. Today I own and run the restaurant, and I build the systems that sell to restaurants like it.',
   'Eight years on the floor taught me how operators actually decide: on instinct, under time pressure, with the books done after close. ' +
