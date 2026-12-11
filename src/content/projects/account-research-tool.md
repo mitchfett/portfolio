@@ -24,7 +24,7 @@ diagram: /img/live_tool.svg
 
 A live app a rep can use on any restaurant. It reads the site, follows the Order buttons to identify the ordering platform, and checks for delivery apps, loyalty, email sign-up, an app, location count and menu format. Each finding links to the page it came from.
 
-The score comes from the same model as the research ranking, unchanged. Claude then writes a short rep brief and a first-touch email, and the code checks every quote word for word against the saved page before showing it.
+The score comes from the same model as the research ranking, unchanged. A [backtest on real Owner customers](/work/owner-backtest/) later showed its ordering logic needs revising; the tool's platform detection is what makes the better target list (restaurants on ChowNow and similar tools) possible. Claude then writes a short rep brief and a first-touch email, and the code checks every quote word for word against the saved page before showing it.
 
 ## How it was tested
 

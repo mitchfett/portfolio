@@ -36,6 +36,10 @@ An eight-step pipeline: discover restaurants from Google Places and nine cities'
 - The scoring weights were committed before any restaurant was scored.
 - Samples were never redrawn after looking.
 
+## Checked against real buyers
+
+A later [backtest on 231 real Owner.com customers](/work/owner-backtest/) found that this score barely separates buyers from their neighbours (AUC 0.55). It also found the ordering assumption was backwards: buyers more often already had online ordering, especially ChowNow, rather than none. A revised ordering weighting did somewhat better on held-out buyers, but is not yet proven, so the rankings above still use the original model.
+
 ## What broke
 
 | Symptom | Cause | Fix |
